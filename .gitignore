@@ -6,3 +6,4 @@ runs/
 yolo*.pt
 .python-version
 ai_context/
+marine debris object detection/
