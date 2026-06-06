@@ -1,0 +1,10 @@
+path: D:/dataset/marine-debris-yolo
+train: images/train
+val: images/val
+
+names:
+  0: lata
+  1: espuma
+  2: plastico
+  3: botella de plastico
+  4: desconocido
