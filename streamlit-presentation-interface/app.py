@@ -241,11 +241,13 @@ if section == "Portada":
             unsafe_allow_html=True,
         )
         st.markdown(
-            '<p class="hero-sub">Modelo de <b>aprendizaje profundo (deep learning)</b> '
-            "basado en <b>YOLO</b> para detectar y clasificar residuos en imágenes "
-            "de costas y cuerpos de agua. Esta presentación está conectada a "
-            "<b>Final-vision</b>: las métricas, imágenes y pesos se leen desde las "
-            "salidas ya ejecutadas del proyecto.</p>",
+            """<p> 
+            Modelo de <b>aprendizaje profundo (deep learning)</b> basado en la
+            arquitectura <b>YOLO</b> para detectar y clasificar residuos en
+            imágenes de costas y cuerpos de agua: latas, espuma, plástico, botellas
+            plásticas y objetos desconocidos. El objetivo es apoyar tareas de monitoreo
+            ambiental y limpieza automatizada.
+            </p>""",
             unsafe_allow_html=True,
         )
         st.write("")
@@ -266,9 +268,9 @@ if section == "Portada":
     items = [
         ("1 · Dataset", "Conteos, clases y distribución real del dataset YOLO."),
         ("2 · Modelo", "Arquitectura, configuración y pesos encontrados."),
-        ("3 · Entrenamiento", "Curvas leídas desde results.csv."),
-        ("4 · Validación", "Métricas, matrices y lotes de validación reales."),
-        ("5 · Resultados", "Galería de detecciones ya generadas."),
+        ("3 · Entrenamiento", "Curvas de pérdida y proceso."),
+        ("4 · Validación", "Precisión, recall, mAP, F1."),
+        ("5 · Resultados", "Detecciones e interpretación."),
     ]
     for col, (title, desc) in zip(cols, items):
         col.markdown(f"**{title}**")
@@ -347,9 +349,17 @@ elif section == "1 · Dataset":
 elif section == "2 · Modelo de IA":
     st.markdown('<div class="section-h">2 · Modelo seleccionado: YOLO</div>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="muted">YOLO se usa porque el problema requiere <b>detectar y localizar</b> '
-        "varios residuos por imagen. La interfaz toma la configuración disponible en "
-        "<code>runs/detect/.../args.yaml</code> y los pesos guardados en Final-vision.</p>",
+        """
+        <p>
+        Se eligió <b>YOLO (You Only Look Once)</b>, una red neuronal
+        convolucional de detección de objetos en una sola pasada.
+        </p>
+
+        <p>
+        La selección se sustenta por razones de <b>tarea</b>,
+        <b>arquitectura</b> y <b>matemáticas</b>.
+        </p>
+        """,
         unsafe_allow_html=True,
     )
 
@@ -575,9 +585,12 @@ elif section == "4 · Validación (métricas)":
 elif section == "5 · Resultados":
     st.markdown('<div class="section-h">5 · Resultados obtenidos</div>', unsafe_allow_html=True)
     st.markdown(
-        '<p class="muted">Las imágenes de esta sección vienen de '
-        "<code>Final-vision/runs/detect/predict</code> y de los lotes de validación "
-        "generados por YOLO.</p>",
+        """
+        <p>
+        El modelo <b>detecta</b> y <b>clasifica</b> múltiples
+        residuos por imagen, dibujando una caja y la clase sobre cada objeto.
+        </p>
+        """,
         unsafe_allow_html=True,
     )
 
@@ -628,10 +641,9 @@ elif section == "5 · Resultados":
 elif section == "Conclusiones":
     st.markdown('<div class="section-h">Conclusiones</div>', unsafe_allow_html=True)
     st.markdown(
-        "- Se integró la presentación con **Final-vision**, eliminando la dependencia de "
-        "datos estáticos copiados dentro de la interfaz.\n"
-        "- La app ahora lee **métricas, dataset, pesos, matrices, curvas y detecciones** "
-        "desde las salidas reales del modelo.\n"
+        "- Se construyó un flujo completo de visión por computador con deep learning: preparación del dataset, entrenamiento, validación y análisis de resultados.\n"
+        "- YOLO fue la elección adecuada por ser un detector de objetos rápido y preciso, capaz de localizar varios residuos por escena.\n"
+        "- El proyecto tiene un impacto ambiental real: apoyar el monitoreo y la limpieza de basura marina mediante automatización.\n"
         f"- Con **{last_epoch} épocas** registradas, el mejor resultado es "
         f"**mAP@50 = {best_map:.3f}** y **mAP@50-95 = {best_map_5095:.3f}**.\n"
         "- El proyecto demuestra un flujo completo de visión por computador: preparación "
@@ -644,4 +656,4 @@ elif section == "Conclusiones":
     metric_card(c[2], "Recall", f"{recall:.3f}", "Última época")
     metric_card(c[3], "F1-score", f"{f1:.3f}", "Última época")
     st.write("")
-    st.success("Presentación conectada a Final-vision y lista para sustentación.", icon="✅")
+    st.success("Juan Sebastian Castro Gomez - Maria Jose Arcila Cano ", icon="🐛")
